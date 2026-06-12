@@ -8,7 +8,7 @@ app.use(express.json({limit: "19kb"}))
 
 app.get("/", (_, res) => {
     res.json({
-        message: "Hello Ji",
+        message: "Hello Ji 1.0",
         ok: true
     })
 })

@@ -1,0 +1,19 @@
+services:
+  nodejs_server:
+    image: image_from_from_dockerhub
+    deploy:
+      replicas: 5
+    networks:
+      - chaicode-internal
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - chaicode-internal
+
+networks:
+  chaicode-internal:
+    driver: bridge
